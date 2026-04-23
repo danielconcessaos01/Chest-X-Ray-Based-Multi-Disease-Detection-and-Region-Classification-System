@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroPulmo AI - Clinical Diagnostics</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2pdf for generating medical reports -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <main class="container">
+        
+        <div class="app-layout">
+            
+            <div class="sidebar">
+                <header class="header">
+                    <h1><i class="fa-solid fa-notes-medical"></i> NeuroPulmo AI</h1>
+                    <p>Clinical Chest X-ray Classification & Region Localization System</p>
+                </header>
+                
+                <div class="hero-image-container">
+                    <!-- PLACEHOLDER: The user should drop their "two doctors looking at an X-ray" or "doctor holding tablet" image here -->
+                    <img src="/static/Doctor-holding-image-of-chest-xray.jpg" alt="Doctors collaborating over an X-Ray" onerror="this.src='https://images.unsplash.com/photo-1551076805-e18690c5e53b?w=800&q=80'" class="hero-image">
+                    <div class="hero-overlay">
+                        <h3>Empowering Radiologists</h3>
+                        <p>Powered by ConvNeXt and YOLO-style Bounding Boxes</p>
+                    </div>
+                </div>
+                
+                <footer>
+                    <p>Secure HIPAA-Compliant Architecture Prototype</p>
+                </footer>
+            </div>
+
+            <div class="main-content">
+                <section class="upload-section medical-card" id="upload-section">
+                    <div class="upload-area" id="drop-zone">
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                        <div class="upload-icon">
+                            <i class="fa-solid fa-file-waveform"></i>
+                        </div>
+                        <h2>Drop Patient X-Ray Here</h2>
+                        <p>or <button class="browse-btn" id="browse-btn">Browse files</button></p>
+                        <span class="supported-formats">Supported formats: JPG, PNG</span>
+                        <div class="ood-warning"><i class="fa-solid fa-shield-halved"></i> Out-of-Distribution Rejection Enabled</div>
+                    </div>
+                    
+                    <div class="preview-area hidden" id="preview-area">
+                        <img id="image-preview" src="" alt="X-ray Preview">
+                        <div class="preview-actions">
+                            <button class="action-btn secondary" id="cancel-btn"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                            <button class="action-btn primary" id="analyze-btn"><i class="fa-solid fa-microscope"></i> Run Diagnostic Analysis</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="result-section hidden" id="result-section">
+                    <!-- Loading State -->
+                    <div class="medical-card hidden loader-wrapper" id="loader">
+                        <div class="spinner-ring"></div>
+                        <h3>Analyzing Scan</h3>
+                        <p>Running ConvNeXt Classification & Generating YOLO Heat Regions...</p>
+                    </div>
+
+                    <!-- Result State -->
+                    <div class="result-content hidden" id="result-content">
+                        
+                        <div class="report-controls">
+                            <button class="action-btn primary pdf-btn" id="download-pdf-btn"><i class="fa-solid fa-file-pdf"></i> Download PDF Report</button>
+                            <button class="action-btn secondary new-scan-btn" id="new-scan-btn"><i class="fa-solid fa-rotate-right"></i> Next Patient Scan</button>
+                        </div>
+
+                        <!-- This container is exactly what gets exported to PDF -->
+                        <div id="report-container" class="medical-card print-friendly">
+                            <div class="report-header">
+                                <div class="report-logo"><i class="fa-solid fa-notes-medical"></i> NeuroPulmo AI</div>
+                                <div class="report-meta">Automated Diagnostic Engine<br>Generated: <script>document.write(new Date().toLocaleDateString())</script></div>
+                            </div>
+                            
+                            <div class="prediction-card">
+                                <div class="diagnosis">
+                                    <span class="label">Condition Detected:</span>
+                                    <h3 id="predicted-label">Pneumonia</h3>
+                                </div>
+                                <div class="confidence">
+                                    <span class="label">AI Confidence Score:</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="confidence-fill"></div>
+                                    </div>
+                                    <span class="score-text" id="confidence-score">98.5%</span>
+                                </div>
+                            </div>
+
+                            <div class="visuals">
+                                <div class="image-box">
+                                    <h4>Original X-Ray</h4>
+                                    <img id="result-original" src="" alt="Original">
+                                </div>
+                                <div class="image-box hidden" id="bbox-container">
+                                    <h4>Clinical Highlight (YOLO)</h4>
+                                    <img id="result-bbox" src="" alt="Bounding Box">
+                                </div>
+                                <div class="image-box">
+                                    <h4>Grad-CAM Heatmap</h4>
+                                    <img id="result-heatmap" src="" alt="Heatmap">
+                                </div>
+                            </div>
+                            
+                            <div class="report-footer">
+                                <p><strong>DISCLAIMER:</strong> This AI-generated report is for supplemental diagnostic assistance only. A qualified radiologist or physician must always review these findings.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

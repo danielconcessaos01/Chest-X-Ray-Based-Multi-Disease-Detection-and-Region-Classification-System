@@ -1,0 +1,28 @@
+# Ignore dataset and uploads to prevent huge repository sizes
+dataset/
+cats/
+dogs/
+test_images/
+training_set/
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Ignore large legacy models (>100MB) which break GitHub push limits
+models/convnext_chest.h5
+models/convnext_chest.keras
+models/convnext_chest_v2.keras
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.env
+
+# System files
+.DS_Store
+Thumbs.db
